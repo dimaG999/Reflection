@@ -40,7 +40,7 @@ namespace Reflection
         public static string GetAssemblyQualifiedName<T>()
         {
             Type type = typeof(T);
-            return type.AssemblyQualifiedName;
+            return type.AssemblyQualifiedName ?? string.Empty;
         }
 
         /// <summary>
@@ -51,6 +51,8 @@ namespace Reflection
         /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
         public static string[] GetPrivateInstanceFields(object? obj)
         {
+            ArgumentNullException.ThrowIfNull(obj);
+
             Type type = obj.GetType();
             FieldInfo[] fields = type.GetFields(BindingFlags.NonPublic | BindingFlags.Instance);
             string[] fieldNames = new string[fields.Length];
@@ -70,6 +72,8 @@ namespace Reflection
         /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
         public static string[] GetPublicStaticFields(object? obj)
         {
+            ArgumentNullException.ThrowIfNull(obj);
+
             Type type = obj.GetType();
             FieldInfo[] fields = type.GetFields(BindingFlags.Public | BindingFlags.Static);
             string[] fieldNames = new string[fields.Length];
@@ -89,6 +93,8 @@ namespace Reflection
         /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
         public static string?[] GetInterfaceDataDetails(object? obj)
         {
+            ArgumentNullException.ThrowIfNull(obj);
+
             Type type = obj.GetType();
             Type[] interfaces = type.GetInterfaces();
             string?[] interfaceNames = new string?[interfaces.Length];
