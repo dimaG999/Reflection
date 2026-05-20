@@ -2,118 +2,174 @@ using System.Reflection;
 
 [assembly: CLSCompliant(true)]
 
-namespace Reflection;
-
-/// <summary>
-/// Provides operations for working with reflection.
-/// </summary>
-public static class ReflectionOperations
+namespace Reflection
 {
     /// <summary>
-    /// Gets the type name of the specified object.
+    /// Provides operations for working with reflection.
     /// </summary>
-    /// <param name="obj">The object to get type name from.</param>
-    /// <returns>The type name of the object.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string GetTypeName(object? obj)
+    public static class ReflectionOperations
     {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+        /// <summary>
+        /// Gets the type name of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get type name from.</param>
+        /// <returns>The type name of the object.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string GetTypeName(object? obj)
+        {
+            ArgumentNullException.ThrowIfNull(obj);
 
-    /// <summary>
-    /// Gets the full type name of the specified type.
-    /// </summary>
-    /// <typeparam name="T">The type to get full name from.</typeparam>
-    /// <returns>The full type name.</returns>
-    public static string GetFullTypeName<T>()
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+            return obj.GetType().Name;
+        }
 
-    /// <summary>
-    /// Gets the assembly-qualified name of the specified type.
-    /// </summary>
-    /// <typeparam name="T">The type to get assembly-qualified name from.</typeparam>
-    /// <returns>The assembly-qualified name.</returns>
-    public static string GetAssemblyQualifiedName<T>()
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+        /// <summary>
+        /// Gets the full type name of the specified type.
+        /// </summary>
+        /// <typeparam name="T">The type to get full name from.</typeparam>
+        /// <returns>The full type name.</returns>
+        public static string GetFullTypeName<T>()
+        {
+            return typeof(T).FullName ?? string.Empty;
+        }
 
-    /// <summary>
-    /// Gets all private instance fields of the specified object.
-    /// </summary>
-    /// <param name="obj">The object to get fields from.</param>
-    /// <returns>An array of strings containing field names.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string[] GetPrivateInstanceFields(object? obj)
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+        /// <summary>
+        /// Gets the assembly-qualified name of the specified type.
+        /// </summary>
+        /// <typeparam name="T">The type to get assembly-qualified name from.</typeparam>
+        /// <returns>The assembly-qualified name.</returns>
+        public static string GetAssemblyQualifiedName<T>()
+        {
+            Type type = typeof(T);
+            return type.AssemblyQualifiedName;
+        }
 
-    /// <summary>
-    /// Gets all public static fields of the specified object.
-    /// </summary>
-    /// <param name="obj">The object to get fields from.</param>
-    /// <returns>An array of strings containing field names.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string[] GetPublicStaticFields(object? obj)
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+        /// <summary>
+        /// Gets all private instance fields of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get fields from.</param>
+        /// <returns>An array of strings containing field names.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string[] GetPrivateInstanceFields(object? obj)
+        {
+            Type type = obj.GetType();
+            FieldInfo[] fields = type.GetFields(BindingFlags.NonPublic | BindingFlags.Instance);
+            string[] fieldNames = new string[fields.Length];
+            for (int i = 0; i < fields.Length; i++)
+            {
+                fieldNames[i] = fields[i].Name;
+            }
 
-    /// <summary>
-    /// Gets all full names of the interfaces implemented by the specified object.
-    /// </summary>
-    /// <param name="obj">The object to get interface details from.</param>
-    /// <returns>An array of strings containing the full names of the interfaces implemented by the specified object.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string?[] GetInterfaceDataDetails(object? obj)
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+            return fieldNames;
+        }
 
-    /// <summary>
-    /// Gets all constructor details of the specified object.
-    /// </summary>
-    /// <param name="obj">The object to get constructor details from.</param>
-    /// <returns>An array of strings containing constructor details.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string?[] GetConstructorsDataDetails(object? obj)
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+        /// <summary>
+        /// Gets all public static fields of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get fields from.</param>
+        /// <returns>An array of strings containing field names.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string[] GetPublicStaticFields(object? obj)
+        {
+            Type type = obj.GetType();
+            FieldInfo[] fields = type.GetFields(BindingFlags.Public | BindingFlags.Static);
+            string[] fieldNames = new string[fields.Length];
+            for (int i = 0; i < fields.Length; i++)
+            {
+                fieldNames[i] = fields[i].Name;
+            }
 
-    /// <summary>
-    /// Gets all type member details of the specified object.
-    /// </summary>
-    /// <param name="obj">The object to get member details from.</param>
-    /// <returns>An array of strings containing member details.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string?[] GetTypeMembersDataDetails(object? obj)
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+            return fieldNames;
+        }
 
-    /// <summary>
-    /// Gets all method details of the specified object.
-    /// </summary>
-    /// <param name="obj">The object to get method details from.</param>
-    /// <returns>An array of strings containing method details.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string?[] GetMethodDataDetails(object? obj)
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
-    }
+        /// <summary>
+        /// Gets all full names of the interfaces implemented by the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get interface details from.</param>
+        /// <returns>An array of strings containing the full names of the interfaces implemented by the specified object.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string?[] GetInterfaceDataDetails(object? obj)
+        {
+            Type type = obj.GetType();
+            Type[] interfaces = type.GetInterfaces();
+            string?[] interfaceNames = new string?[interfaces.Length];
+            for (int i = 0; i < interfaces.Length; i++)
+            {
+                interfaceNames[i] = interfaces[i].FullName;
+            }
 
-    /// <summary>
-    /// Gets all property details of the specified object.
-    /// </summary>
-    /// <param name="obj">The object to get property details from.</param>
-    /// <returns>An array of strings containing property details.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
-    public static string?[] GetPropertiesDataDetails(object? obj)
-    {
-        throw new NotImplementedException("This method is not implemented yet.");
+            return interfaceNames;
+        }
+
+        /// <summary>
+        /// Gets all constructor details of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get constructor details from.</param>
+        /// <returns>An array of strings containing constructor details.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string?[] GetConstructorsDataDetails(object? obj)
+        {
+            ArgumentNullException.ThrowIfNull(obj);
+
+            Type type = obj.GetType();
+
+            return type
+                .GetConstructors()
+                .Select(c => c.ToString())
+                .ToArray();
+        }
+
+        /// <summary>
+        /// Gets all type member details of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get member details from.</param>
+        /// <returns>An array of strings containing member details.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string?[] GetTypeMembersDataDetails(object? obj)
+        {
+            ArgumentNullException.ThrowIfNull(obj);
+
+            Type type = obj.GetType();
+
+            return type
+                .GetMembers()
+                .Select(m => m.ToString())
+                .ToArray();
+        }
+
+        /// <summary>
+        /// Gets all method details of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get method details from.</param>
+        /// <returns>An array of strings containing method details.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string?[] GetMethodDataDetails(object? obj)
+        {
+            ArgumentNullException.ThrowIfNull(obj);
+
+            Type type = obj.GetType();
+
+            return type
+                .GetMethods()
+                .Select(m => m.ToString())
+                .ToArray();
+        }
+
+        /// <summary>
+        /// Gets all property details of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to get property details from.</param>
+        /// <returns>An array of strings containing property details.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when obj is null.</exception>
+        public static string?[] GetPropertiesDataDetails(object? obj)
+        {
+            ArgumentNullException.ThrowIfNull(obj);
+
+            Type type = obj.GetType();
+
+            return type
+                .GetProperties()
+                .Select(p => p.ToString())
+                .ToArray();
+        }
     }
 }
